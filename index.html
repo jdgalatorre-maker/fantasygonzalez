@@ -44,11 +44,6 @@
   #lv-body td.tick{ display:table-cell; }
   .lvgame.swing{ animation:flashUp 2.4s ease-out; }
   @media (min-width:900px){
-    #tab-vivo .vivo-split{ align-items:stretch; }
-    #tab-vivo .vivo-split .blk-games{ display:flex; flex-direction:column; min-height:0; }
-    #lv-games{ flex:1; display:flex; flex-direction:column; }
-    #lv-games .lvgame{ flex:1; display:flex; flex-direction:column; justify-content:center; margin-bottom:6px; }
-    #lv-games .lvgame:last-child{ margin-bottom:0; }
   }
   /* marcador Abuela Cuca vs Abuelo Jesus */
   .lvmatch{ display:flex; align-items:center; justify-content:center; gap:12px; background:var(--field); border-radius:6px; padding:6px 10px; margin-bottom:8px; }
@@ -58,8 +53,46 @@
   .lvmatch .ml.lead .mn{ color:#8FCF9F; } .lvmatch .ml.lead{ color:var(--chalk); font-weight:600; }
   .lvmatch .mm{ color:var(--chalk-dim); font-size:16px; }
   .lvmatch small{ display:block; font-size:9.5px; font-weight:400; opacity:.7; }
+  .vsplit{ display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; }
+  .vcol{ min-width:0; }
+  .vh{ font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); margin:8px 0 4px; }
+  .vsg.one{ grid-template-columns:minmax(0,1fr); margin-top:0; }
+  @media (max-width:700px){ .vsplit{ grid-template-columns:1fr; } }
+  .rstrip{ display:grid; grid-template-columns:1fr auto 1fr; gap:8px; align-items:stretch; }
+  .rchip{ background:var(--field); border-radius:6px; padding:6px 10px; display:flex; flex-direction:column; justify-content:center; min-width:0; }
+  .rchip .rc-t{ font-size:9.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); }
+  .rchip .rc-v{ font-size:13px; color:var(--chalk); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .rchip.up .rc-v b{ color:#8FCF9F; } .rchip.down .rc-v b{ color:#E39A7C; }
+  .rchip.down{ border-left:3px solid #B5502D; } .rchip.up{ border-right:3px solid #4C8C5C; text-align:right; }
+  @media (max-width:560px){ .rstrip{ grid-template-columns:1fr 1fr; } .rstrip .lvmatch{ order:-1; grid-column:1/3; } }
+  .vsg{ display:grid; grid-template-columns:1fr 1fr; gap:3px 14px; margin-top:6px; }
+  @media (max-width:560px){ .vsg{ grid-template-columns:1fr; } }
+  .vsg .vr{ display:flex; align-items:center; gap:6px; font-size:11px; color:var(--chalk-dim); background:var(--field); border-radius:4px; padding:3px 8px; }
+  .vsg .vr .t{ flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .vsg .vr .t.r{ text-align:right; }
+  .vsg .vr .t.w{ color:var(--chalk); font-weight:600; }
+  .vsg .vr .sc{ font-variant-numeric:tabular-nums; font-size:10.5px; white-space:nowrap; }
   .lvacc{ text-align:center; font-size:10.5px; color:var(--chalk-dim); margin:-3px 0 8px; letter-spacing:.03em; }
   #tab-vivo .main-split{ margin-top:22px; }
+  .vivo-w13{ margin-top:18px; }
+  .vivo-w13 .section-head{ margin-bottom:8px; }
+  .lvsplit{ display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:stretch; }
+  .lvcol{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+  .lvcol .lvgame{ flex:1; margin:0; padding:2px 6px; display:flex; flex-direction:column; justify-content:center; box-shadow:none; }
+  .lvcol .lvside{ padding:1px 6px; }
+  .lvcol .lvname{ font-size:12px; line-height:1.2; }
+  .lvcol .lvscore{ font-size:13px; }
+  .lvcol .lvbar{ height:2px; margin:1px 2px; }
+  .lvcol .lvbar.idle{ display:none; }
+  .lvcol .lvgame .lvside + .lvside{ border-top:1px dashed rgba(255,255,255,.07); }
+  .lvcol .lvmatch{ padding:4px 8px; margin-bottom:4px; } .lvcol .lvmatch .mn{ font-size:20px; }
+  .lvcol .lvacc{ margin:0 0 4px; }
+  #lv-games .wk-state{ margin:0 0 4px; }
+  @media (max-width:700px){ .lvsplit{ grid-template-columns:1fr; } .lvcol .lvgame{ flex:none; } }
+  #recap-versus .vsplit{ grid-template-columns:minmax(0,1fr); gap:0; }
+  #recap-versus .vr{ font-size:12.5px; padding:7px 10px; }
+  #recap-versus .vsg.one{ gap:5px; }
+  .vivo-recap{ margin-top:0; } .vivo-recap #recap-section{ margin:22px 0 0; }
   @media (min-width:900px){ .vivo-split{ grid-template-areas:"table games"; } }
   #lv-bar{ display:flex; align-items:center; gap:8px; font-size:12px; color:var(--chalk-dim); margin:-4px 0 10px; }
   #lv-bar .live-dot{ width:8px; height:8px; border-radius:50%; background:#8a8a8a; flex:none; }
@@ -628,6 +661,8 @@
   }
   .status-col.sc-in{ border-top-color:var(--win); background:linear-gradient(135deg, rgba(76,140,92,0.16), var(--field)); }
   .status-col.sc-hunt{ border-top-color:var(--gold); background:linear-gradient(135deg, rgba(201,162,39,0.12), var(--field)); }
+  .status-col.sc-safe{ border-top-color:#5B8DC9; background:linear-gradient(135deg, rgba(91,141,201,0.16), var(--field)); }
+  .sc-safe .status-title{ color:#8DB6E8; }
   .status-col.sc-out{ border-top-color:var(--cardinal); background:linear-gradient(135deg, rgba(181,80,45,0.16), var(--field)); }
   .status-title{
     font-family:'Oswald',sans-serif;
@@ -865,9 +900,9 @@
     <div class="week-tag" id="week-tag">Semana 14 · Datos de ejemplo</div>
   </div>
   <div class="tabs" id="tabs">
-    <button class="tab-btn active" data-tab="vivo"><span class="tab-dot"></span>Clasificación en Vivo</button>
-    <button class="tab-btn" data-tab="resumen"><span class="tab-dot"></span>Resumen Semanal</button>
-    <button class="tab-btn" data-tab="camote"><span class="tab-dot"></span>PlayOffs &amp; Camote Bowl</button>
+    <button class="tab-btn active" data-tab="vivo"><span class="tab-dot"></span>Clasificación</button>
+    <button class="tab-btn" data-tab="playoffs"><span class="tab-dot"></span>PlayOffs</button>
+    <button class="tab-btn" data-tab="camote"><span class="tab-dot"></span>Camote Bowl</button>
     <button class="tab-btn" data-tab="proximos"><span class="tab-dot"></span>Próximos Juegos</button>
     <button class="tab-btn" data-tab="cuca"><span class="tab-dot"></span>Abuela Cuca</button>
     <button class="tab-btn" data-tab="jesus"><span class="tab-dot"></span>Abuelo Jesus</button>
@@ -881,28 +916,6 @@
 
     <div class="main-split">
       <div class="split-left">
-        <div class="blk-recap">
-    <section id="recap-section">
-      <div class="section-head">
-        <h2>Recap de la Semana</h2>
-      </div>
-      <div class="recap-cards">
-        <div id="recap-applause"></div>
-        <div class="recap-spotlight" id="recap-reality-check"></div>
-        <div class="recap-spotlight positive" id="recap-playoff-watch"></div>
-      </div>
-      <div class="move-blocks" id="move-blocks"></div>
-    </section>
-        </div>
-        <div class="blk-status">
-    <section id="status-section">
-      <div class="section-head">
-        <h2>Camino a Playoffs</h2>
-        <span class="note" id="status-note"></span>
-      </div>
-      <div class="status-cols" id="status-cols"></div>
-    </section>
-        </div>
         <div class="blk-table">
     <section id="rankings-section">
       <div class="section-head">
@@ -952,12 +965,34 @@
   <!-- TAB 2: ABUELA CUCA -->
   <!-- TAB: CLASIFICACIÓN EN VIVO -->
   <div class="tab-panel active" id="tab-vivo">
+    <div class="vivo-recap">
+        <div class="blk-recap">
+    <section id="recap-section">
+      <div class="section-head">
+        <h2>Recap de la Semana</h2>
+      </div>
+      <div class="recap-cards">
+        <div id="recap-applause"></div>
+        <div class="recap-spotlight" id="recap-reality-check"></div>
+        <div class="recap-spotlight positive" id="recap-playoff-watch"></div>
+      </div>
+      <div class="move-blocks" id="move-blocks"></div>
+    </section>
+        </div>
+    </div>
+    <div class="vivo-w13">
+      <div class="section-head">
+        <h2 id="lv-games-title">Partidos</h2>
+        <span class="note games-legend"><span class="lg-dot lg-cardinal"></span>Abuela Cuca <span class="lg-dot lg-slate"></span>Abuelo Jesus</span>
+      </div>
+      <div id="lv-games"></div>
+    </div>
     <div class="main-split vivo-split">
       <div class="split-left">
         <div class="blk-table">
           <section>
             <div class="section-head">
-              <h2>Clasificación en Vivo</h2>
+              <h2>Clasificación Combinada</h2>
               <span class="note">Se ajusta con los marcadores de Sleeper</span>
             </div>
             <div id="lv-bar"></div>
@@ -974,10 +1009,10 @@
       <div class="split-right">
         <div class="blk-games">
           <div class="section-head">
-            <h2 id="lv-games-title">Partidos</h2>
+            <h2 id="lv-prev-title">Semana 12 · Final</h2>
             <span class="note games-legend"><span class="lg-dot lg-cardinal"></span>Abuela Cuca <span class="lg-dot lg-slate"></span>Abuelo Jesus</span>
           </div>
-          <div id="lv-games"></div>
+          <div id="recap-versus"></div>
         </div>
       </div>
     </div>
@@ -994,9 +1029,16 @@
     </section>
   </div>
 
-  <!-- TAB: PLAYOFFS & CAMOTE BOWL -->
-  <div class="tab-panel" id="tab-camote">
-    <section id="bracket-section">
+  <!-- TAB: PLAYOFFS -->
+  <div class="tab-panel" id="tab-playoffs">
+    <section id="status-section">
+      <div class="section-head">
+        <h2>Camino a Playoffs</h2>
+        <span class="note" id="status-note"></span>
+      </div>
+      <div class="status-cols" id="status-cols"></div>
+    </section>
+    <section id="bracket-section" style="margin-top:34px;">
         <div class="section-head">
           <h2>Bracket de Playoffs</h2>
           <span class="note">Los 8 mejores de la tabla general (ambas ligas) · desde la semana 15 · un solo juego por ronda</span>
@@ -1007,7 +1049,18 @@
           </div>
         </div>
       </section>
-      <section>
+  </div>
+
+  <!-- TAB: CAMOTE BOWL -->
+  <div class="tab-panel" id="tab-camote">
+    <section id="camote-status-section">
+      <div class="section-head">
+        <h2>🍠 Camino al Camote Bowl</h2>
+        <span class="note" id="camote-status-note"></span>
+      </div>
+      <div class="status-cols" id="camote-status-cols"></div>
+    </section>
+    <section style="margin-top:34px;">
         <div class="section-head">
           <h2>🍠 El Camote Bowl</h2>
           <span class="note">Los últimos 8 de la tabla se lo juegan entre ellos · pierde = avanza · nadie se salva de la vergüenza familiar</span>
@@ -1048,7 +1101,7 @@
 </div>
 
 
-<div id="build-stamp" style="text-align:center;font-size:10px;opacity:.5;margin:18px 0 10px;letter-spacing:.05em;">Versión: 25 nov 2026 · 10:30 · ranking de liga en los juegos</div>
+<div id="build-stamp" style="text-align:center;font-size:10px;opacity:.5;margin:18px 0 10px;letter-spacing:.05em;">Versión: 1 dic 2026 · semana 12 cargada</div>
 <script>
 /* =========================================================
    EDITA ESTOS DATOS con tus ligas reales.
@@ -1059,17 +1112,17 @@ const leagueA = {
   name: "Abuela Cuca",
   color: "cardinal",     // coincide con --cardinal en CSS
   teams: [
-    { name: "SteelersLaguna", wins: 5, losses: 6, pointsFor: 1188.80, weekPoints: 99.56 },
-    { name: "Dr Pat", wins: 8, losses: 3, pointsFor: 1333.16, weekPoints: 117.90 },
-    { name: "Galacticos", wins: 9, losses: 2, pointsFor: 1249.14, weekPoints: 111.06 },
-    { name: "Los Rifles 2.0", wins: 6, losses: 5, pointsFor: 1188.68, weekPoints: 111.36 },
-    { name: "Color Esperanza", wins: 6, losses: 5, pointsFor: 1153.78, weekPoints: 106.44 },
-    { name: "Capitan JC", wins: 4, losses: 7, pointsFor: 1208.88, weekPoints: 100.76 },
-    { name: "Beard of Steel", wins: 9, losses: 2, pointsFor: 1100.16, weekPoints: 118.00 },
-    { name: "jesusarias97", wins: 2, losses: 9, pointsFor: 1001.44, weekPoints: 88.66 },
-    { name: "Real Bañil", wins: 6, losses: 5, pointsFor: 1152.02, weekPoints: 80.10 },
-    { name: "CacaLoapanPushers", wins: 6, losses: 5, pointsFor: 1140.46, weekPoints: 75.90 },
-    { name: "Pending Wiki", wins: 5, losses: 6, pointsFor: 1021.10, weekPoints: 95.34 },
+    { name: "SteelersLaguna", wins: 5, losses: 7, pointsFor: 1291.24, weekPoints: 102.44, lw: 5, ll: 7 },
+    { name: "Dr Pat", wins: 9, losses: 3, pointsFor: 1474.90, weekPoints: 141.74, lw: 9, ll: 3 },
+    { name: "Galacticos", wins: 10, losses: 2, pointsFor: 1351.40, weekPoints: 102.26, lw: 9, ll: 3 },
+    { name: "Los Rifles 2.0", wins: 7, losses: 5, pointsFor: 1321.18, weekPoints: 132.50, lw: 7, ll: 5 },
+    { name: "Color Esperanza", wins: 6, losses: 6, pointsFor: 1263.78, weekPoints: 110.00, lw: 6, ll: 6 },
+    { name: "Capitan JC", wins: 5, losses: 7, pointsFor: 1325.04, weekPoints: 116.16, lw: 5, ll: 7 },
+    { name: "Beard of Steel", wins: 10, losses: 2, pointsFor: 1202.80, weekPoints: 102.64, lw: 10, ll: 2 },
+    { name: "jesusarias97", wins: 2, losses: 10, pointsFor: 1086.06, weekPoints: 84.62, lw: 2, ll: 10 },
+    { name: "Real Bañil", wins: 6, losses: 6, pointsFor: 1249.76, weekPoints: 97.74, lw: 6, ll: 6 },
+    { name: "CacaLoapanPushers", wins: 7, losses: 5, pointsFor: 1270.48, weekPoints: 130.02, lw: 7, ll: 5 },
+    { name: "Pending Wiki", wins: 6, losses: 6, pointsFor: 1133.02, weekPoints: 111.92, lw: 6, ll: 6 },
   ]
 };
 
@@ -1077,22 +1130,22 @@ const leagueB = {
   name: "Abuelo Jesus",
   color: "slate",        // coincide con --slate en CSS
   teams: [
-    { name: "TEPOS", wins: 6, losses: 5, pointsFor: 1215.88, weekPoints: 119.30 },
-    { name: "Steel Armonico", wins: 6, losses: 5, pointsFor: 1086.86, weekPoints: 106.00 },
-    { name: "RODCKERS", wins: 5, losses: 6, pointsFor: 1182.10, weekPoints: 85.60 },
-    { name: "Los Marrones", wins: 8, losses: 3, pointsFor: 1264.38, weekPoints: 52.36 },
-    { name: "DanielAD85", wins: 7, losses: 4, pointsFor: 1195.50, weekPoints: 109.38 },
-    { name: "Peor Pesadilla", wins: 7, losses: 4, pointsFor: 1113.36, weekPoints: 94.66 },
-    { name: "THE BOYZ", wins: 6, losses: 5, pointsFor: 1128.76, weekPoints: 95.14 },
-    { name: "Martha", wins: 3, losses: 8, pointsFor: 1044.02, weekPoints: 74.06 },
-    { name: "pablogutig", wins: 7, losses: 4, pointsFor: 1301.28, weekPoints: 122.50 },
-    { name: "Luisramon98", wins: 6, losses: 5, pointsFor: 1085.32, weekPoints: 114.76 },
-    { name: "SanPancho85", wins: 5, losses: 6, pointsFor: 1248.30, weekPoints: 121.44 },
+    { name: "TEPOS", wins: 6, losses: 6, pointsFor: 1342.32, weekPoints: 126.44, lw: 7, ll: 5 },
+    { name: "Steel Armonico", wins: 7, losses: 5, pointsFor: 1255.90, weekPoints: 169.04, lw: 7, ll: 5 },
+    { name: "RODCKERS", wins: 5, losses: 7, pointsFor: 1268.34, weekPoints: 86.24, lw: 5, ll: 7 },
+    { name: "Los Marrones", wins: 9, losses: 3, pointsFor: 1353.62, weekPoints: 89.24, lw: 8, ll: 4 },
+    { name: "DanielAD85", wins: 7, losses: 5, pointsFor: 1284.70, weekPoints: 89.20, lw: 7, ll: 5 },
+    { name: "Peor Pesadilla", wins: 8, losses: 4, pointsFor: 1216.88, weekPoints: 103.52, lw: 7, ll: 5 },
+    { name: "THE BOYZ", wins: 7, losses: 5, pointsFor: 1230.36, weekPoints: 101.60, lw: 7, ll: 5 },
+    { name: "Martha", wins: 3, losses: 9, pointsFor: 1104.88, weekPoints: 60.86, lw: 4, ll: 8 },
+    { name: "pablogutig", wins: 7, losses: 5, pointsFor: 1410.88, weekPoints: 109.60, lw: 8, ll: 4 },
+    { name: "Luisramon98", wins: 6, losses: 6, pointsFor: 1190.34, weekPoints: 105.02, lw: 6, ll: 6 },
+    { name: "SanPancho85", wins: 5, losses: 7, pointsFor: 1379.02, weekPoints: 130.72, lw: 6, ll: 6 },
   ]
 };
 
-const weekLabel = "Semana 11 · Resultados reales (ambas ligas)";
-const currentWeek = 11; // las secciones manuales del recap solo se muestran si coinciden con esta semana
+const weekLabel = "Semana 12 · Resultados reales (ambas ligas)";
+const currentWeek = 12; // las secciones manuales del recap solo se muestran si coinciden con esta semana
 
 /* Top 3 jugadores individuales de la semana (dato público de la app).
    EDITA esto con los nombres/puntos reales — name, team, points. */
@@ -1162,7 +1215,7 @@ campoteCandidates.forEach((t, i) => { t.statusKey = 'out'; t.statusLabel = i >= 
 // (statusByTeam removed — each conference table now uses its own local playoff status)
 
 function renderLeagueTab(league, panelId, headlineId, titleId, bracketId, champLabel){
-  const sorted = sortTeams(league.teams); // this conference's own independent standings
+  const sorted = [...league.teams].sort((a,b) => (b.lw/(b.lw+b.ll||1)) - (a.lw/(a.lw+a.ll||1)) || b.pointsFor - a.pointsFor); // posiciones de liga: resultados de los juegos DE LIGA
   document.getElementById(titleId).textContent = league.name;
 
   const panel = document.getElementById(panelId);
@@ -1174,7 +1227,7 @@ function renderLeagueTab(league, panelId, headlineId, titleId, bracketId, champL
       <tr>
         <td class="num rank-num">${i+1}</td>
         <td>${t.name}</td>
-        <td class="num">${t.wins}-${t.losses}</td>
+        <td class="num">${t.lw}-${t.ll}</td>
         <td class="num">${t.pointsFor.toFixed(1)}</td>
         <td class="num">${g.overallRank}</td>
         <td><span class="status-badge st-${g.statusKey}">${g.statusLabel}</span></td>
@@ -1289,42 +1342,58 @@ const sortedB = renderLeagueTab(leagueB, 'jesus-panel', 'jesus-headline', 'jesus
 // Racha actual de cada equipo (W = victorias seguidas, L = derrotas seguidas).
 // EDITA esto cada semana, usando el nombre exacto del equipo.
 const streaks = {
-  "Galacticos": "2W", "Dr Pat": "5W", "Los Marrones": "2L", "Capitan JC": "6L",
-  "DanielAD85": "2L", "SteelersLaguna": "3L", "Peor Pesadilla": "1L", "TEPOS": "2W",
-  "Los Rifles 2.0": "1W", "THE BOYZ": "1W", "pablogutig": "1W", "Color Esperanza": "1W",
-  "CacaLoapanPushers": "2L", "Martha": "1L", "RODCKERS": "1L", "Steel Armonico": "2W",
-  "Beard of Steel": "8W", "Luisramon98": "1W", "SanPancho85": "4W", "jesusarias97": "1L",
-  "Real Bañil": "5W", "Pending Wiki": "1L",
+  "Galacticos": "3W",
+  "Dr Pat": "6W",
+  "Los Marrones": "1W",
+  "Capitan JC": "1W",
+  "DanielAD85": "3L",
+  "SteelersLaguna": "4L",
+  "Peor Pesadilla": "1W",
+  "TEPOS": "1L",
+  "Los Rifles 2.0": "2W",
+  "THE BOYZ": "2W",
+  "pablogutig": "1L",
+  "Color Esperanza": "1L",
+  "CacaLoapanPushers": "1W",
+  "Martha": "2L",
+  "RODCKERS": "2L",
+  "Steel Armonico": "3W",
+  "Beard of Steel": "9W",
+  "Luisramon98": "1L",
+  "SanPancho85": "1L",
+  "jesusarias97": "2L",
+  "Real Bañil": "1L",
+  "Pending Wiki": "1W",
 };
 
 // Foto de la semana anterior: [victorias, derrotas, puntos acumulados].
 // Sirve para calcular cuántos lugares subió o bajó cada equipo en la tabla general.
 // Cada semana, antes de actualizar los datos, esto se reemplaza con los valores de la semana que acaba de pasar.
 const prevSnapshot = {
-  week: 10,
+  week: 11,
   teams: {
-    "SteelersLaguna": [5,5,1089.24],
-    "Dr Pat": [7,3,1215.26],
-    "Galacticos": [8,2,1138.08],
-    "Los Rifles 2.0": [5,5,1077.32],
-    "Color Esperanza": [5,5,1047.34],
-    "Capitan JC": [4,6,1108.12],
-    "Beard of Steel": [8,2,982.16],
-    "jesusarias97": [2,8,912.78],
-    "Real Bañil": [5,5,1071.92],
-    "CacaLoapanPushers": [6,4,1064.56],
-    "Pending Wiki": [5,5,925.76],
-    "TEPOS": [5,5,1096.58],
-    "Steel Armonico": [5,5,980.86],
-    "RODCKERS": [5,5,1096.50],
-    "Los Marrones": [8,2,1212.02],
-    "DanielAD85": [7,3,1086.12],
-    "Peor Pesadilla": [7,3,1018.70],
-    "THE BOYZ": [5,5,1033.62],
-    "Martha": [3,7,969.96],
-    "pablogutig": [6,4,1178.78],
-    "Luisramon98": [5,5,970.56],
-    "SanPancho85": [4,6,1126.86],
+    "SteelersLaguna": [5,6,1188.80],
+    "Dr Pat": [8,3,1333.16],
+    "Galacticos": [9,2,1249.14],
+    "Los Rifles 2.0": [6,5,1188.68],
+    "Color Esperanza": [6,5,1153.78],
+    "Capitan JC": [4,7,1208.88],
+    "Beard of Steel": [9,2,1100.16],
+    "jesusarias97": [2,9,1001.44],
+    "Real Bañil": [6,5,1152.02],
+    "CacaLoapanPushers": [6,5,1140.46],
+    "Pending Wiki": [5,6,1021.10],
+    "TEPOS": [6,5,1215.88],
+    "Steel Armonico": [6,5,1086.86],
+    "RODCKERS": [5,6,1182.10],
+    "Los Marrones": [8,3,1264.38],
+    "DanielAD85": [7,4,1195.50],
+    "Peor Pesadilla": [7,4,1113.36],
+    "THE BOYZ": [6,5,1128.76],
+    "Martha": [3,8,1044.02],
+    "pablogutig": [7,4,1301.28],
+    "Luisramon98": [6,5,1085.32],
+    "SanPancho85": [5,6,1248.30],
   },
 };
 const prevRankByName = {};
@@ -1385,16 +1454,16 @@ document.getElementById('move-blocks').innerHTML =
 // del puntaje semanal (weekPoints) de cada equipo. "BYE" = el equipo ficticio de la liga.
 // Cada bloque lleva su semana; si no coincide, se muestra "por publicar" en vez de datos viejos.
 const resultsMatchups = {
-  week: 11,
+  week: 12,
   cuca: [
-    ["BYE", "Real Bañil"], ["Color Esperanza", "Pending Wiki"],
-    ["Los Rifles 2.0", "Capitan JC"], ["Beard of Steel", "CacaLoapanPushers"],
-    ["Galacticos", "SteelersLaguna"], ["Dr Pat", "jesusarias97"],
+    ["BYE", "Capitan JC"], ["jesusarias97", "Pending Wiki"],
+    ["Dr Pat", "Real Bañil"], ["Los Rifles 2.0", "Color Esperanza"],
+    ["Galacticos", "Beard of Steel"], ["CacaLoapanPushers", "SteelersLaguna"],
   ],
   jesus: [
-    ["Peor Pesadilla", "pablogutig"], ["THE BOYZ", "BYE"],
-    ["Martha", "TEPOS"], ["Los Marrones", "SanPancho85"],
-    ["Luisramon98", "DanielAD85"], ["Steel Armonico", "RODCKERS"],
+    ["Peor Pesadilla", "TEPOS"], ["Los Marrones", "SanPancho85"],
+    ["THE BOYZ", "DanielAD85"], ["Luisramon98", "Steel Armonico"],
+    ["Martha", "BYE"], ["RODCKERS", "pablogutig"],
   ],
 };
 const upcomingMatchups = {
@@ -1456,14 +1525,24 @@ function renderGamesSection(containerId, data, mode, expectedWeek, pendingMsg){
 document.getElementById('results-title').textContent = `Resultados · Semana ${currentWeek}`;
 document.getElementById('upcoming-title').textContent = 'Próximos Juegos';
 renderGamesSection('results-games', resultsMatchups, 'results', currentWeek, 'Resultados por publicar.');
+// Resultados de los juegos DE LIGA (cuentan para las pestañas de cada liga) — dentro de cada pestaña
+[['cuca','cuca-panel',leagueA],['jesus','jesus-panel',leagueB]].forEach(([k,pid,lg]) => {
+  const panel = document.getElementById(pid); if (!panel || resultsMatchups.week !== currentWeek) return;
+  const box = document.createElement('div');
+  box.className = 'league-results';
+  box.innerHTML = `<h3 class="group-title" style="margin:22px 0 8px">Resultados de liga · Semana ${currentWeek}</h3>` +
+    resultsMatchups[k].map(([a,b]) => gameRowsHTML(a,b,'results').replace('<div class="game">', `<div class="game lg-${lg.color}">`)).join('');
+  panel.appendChild(box);
+});
 // Semanas 12–14: juegos cruzados Cuca vs Jesus por ranking de liga (S12: 1 vs 11, S13: 1 vs 10, S14: 1 vs 9; cuentan para la tabla)
 const crossSchedule = {"12": [["Galacticos", "Martha"], ["Beard of Steel", "RODCKERS"], ["Dr Pat", "SanPancho85"], ["Los Rifles 2.0", "Luisramon98"], ["Color Esperanza", "Steel Armonico"], ["Real Bañil", "THE BOYZ"], ["CacaLoapanPushers", "TEPOS"], ["SteelersLaguna", "Peor Pesadilla"], ["Pending Wiki", "DanielAD85"], ["Capitan JC", "pablogutig"], ["jesusarias97", "Los Marrones"]], "13": [["Galacticos", "RODCKERS"], ["Beard of Steel", "SanPancho85"], ["Dr Pat", "Luisramon98"], ["Los Rifles 2.0", "Steel Armonico"], ["Color Esperanza", "THE BOYZ"], ["Real Bañil", "TEPOS"], ["CacaLoapanPushers", "Peor Pesadilla"], ["SteelersLaguna", "DanielAD85"], ["Pending Wiki", "pablogutig"], ["Capitan JC", "Los Marrones"], ["jesusarias97", "Martha"]], "14": [["Galacticos", "SanPancho85"], ["Beard of Steel", "Luisramon98"], ["Dr Pat", "Steel Armonico"], ["Los Rifles 2.0", "THE BOYZ"], ["Color Esperanza", "TEPOS"], ["Real Bañil", "Peor Pesadilla"], ["CacaLoapanPushers", "DanielAD85"], ["SteelersLaguna", "pablogutig"], ["Pending Wiki", "Los Marrones"], ["Capitan JC", "Martha"], ["jesusarias97", "RODCKERS"]]};
 (function(){
   const el = document.getElementById('upcoming-games');
   const dot = c => `<span class="lg-dot lg-${c}"></span>`;
+  const recT = n => { const t = teamByName[n]; return t ? `${t.wins}-${t.losses}` : ''; };
   const rec = n => { const t = teamByName[n]; return t ? `<small>${t.wins}-${t.losses}</small>` : ''; };
   const leagueRank = {};
-  ['cardinal', 'slate'].forEach(tg => rankedCombined.filter(t => t.tag === tg).sort((a, b) => a.overallRank - b.overallRank).forEach((t, i) => { leagueRank[t.name] = i + 1; }));
+  ['cardinal', 'slate'].forEach(tg => rankedCombined.filter(t => t.tag === tg).sort((a, b) => (b.lw/(b.lw+b.ll||1)) - (a.lw/(a.lw+a.ll||1)) || b.pointsFor - a.pointsFor).forEach((t, i) => { leagueRank[t.name] = i + 1; }));
   const rk = n => leagueRank[n] ? `<span class="rk" title="Lugar dentro de su liga">${leagueRank[n]}</span>` : '';
   const nextEl = document.getElementById('next-games'), nw = currentWeek + 1;
   if (nextEl) {
@@ -1473,12 +1552,20 @@ const crossSchedule = {"12": [["Galacticos", "Martha"], ["Beard of Steel", "RODC
       <div class="game-row lgc-slate"><span class="gname">${rk(j)}${dot('slate')}${j}${rec(j)}</span></div></div>`).join('') + '</div>' : '<div class="games-pending">Cruces por publicar.</div>';
   }
   const weeks = Object.keys(crossSchedule).map(Number).filter(w => w > currentWeek).sort((a,b) => a - b);
-  if (!weeks.length) { el.innerHTML = '<div class="games-pending">Temporada cruzada terminada.</div>'; return; }
-  el.innerHTML = '<div class="xweeks">' + weeks.map(w => `
+  // semana(s) ya jugada(s): solo la última semana cerrada trae marcador (weekPoints)
+  const played = crossSchedule[currentWeek] ? `
+    <div class="xweek"><div class="games-col-title xw"><span>Semana ${currentWeek} · Final</span></div>
+    <div class="xg">` + crossSchedule[currentWeek].map(([c, j]) => {
+      const A = teamByName[c], B = teamByName[j], cw = A.weekPoints >= B.weekPoints;
+      return `<div class="game"><div class="game-row lgc-cardinal ${cw ? 'win' : 'lose'}"><span class="gname">${rk(c)}${dot('cardinal')}${c}</span><span class="gscore">${A.weekPoints.toFixed(2)}</span></div>
+      <div class="game-row lgc-slate ${cw ? 'lose' : 'win'}"><span class="gname">${rk(j)}${dot('slate')}${j}</span><span class="gscore">${B.weekPoints.toFixed(2)}</span></div></div>`;
+    }).join('') + `</div></div>` : '';
+  if (!weeks.length && !played) { el.innerHTML = '<div class="games-pending">Temporada cruzada terminada.</div>'; return; }
+  el.innerHTML = '<div class="xweeks">' + played + weeks.map(w => `
     <div class="xweek"><div class="games-col-title xw"><span>Semana ${w}</span></div>
     <div class="xg">` + crossSchedule[w].map(([c, j]) => `
-      <div class="game"><div class="game-row lgc-cardinal"><span class="gname">${rk(c)}${dot('cardinal')}${c}${rec(c)}</span></div>
-      <div class="game-row lgc-slate"><span class="gname">${rk(j)}${dot('slate')}${j}${rec(j)}</span></div></div>`).join('') + `</div></div>`).join('') + '</div>';
+      <div class="game"><div class="game-row lgc-cardinal lose"><span class="gname">${rk(c)}${dot('cardinal')}${c}</span><span class="gscore">${recT(c)}</span></div>
+      <div class="game-row lgc-slate lose"><span class="gname">${rk(j)}${dot('slate')}${j}</span><span class="gscore">${recT(j)}</span></div></div>`).join('') + `</div></div>`).join('') + '</div>';
 })();
 
 // ---- Golpe de Realidad: highlight manual, negativo (edítalo cada semana) ----
@@ -1728,6 +1815,7 @@ const SEASON_WEEKS = 14; // última semana de temporada regular (cuenta para la 
   if (!section) return;
   if (currentWeek >= SEASON_WEEKS) {
     section.style.display = 'none';
+    const cs = document.getElementById('camote-status-section'); if (cs) cs.style.display = 'none';
     document.querySelectorAll('#rankings-body td.prob-c').forEach(td => { const t = rankedCombined.find(x => x.name === td.dataset.team); td.textContent = t && t.overallRank <= 8 ? '100%' : '0%'; });
     return;
   }
@@ -1749,7 +1837,7 @@ const SEASON_WEEKS = 14; // última semana de temporada regular (cuenta para la 
   let seed = 20261124;
   const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const gauss = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd());
-  const N = 20000, hits = new Array(names.length).fill(0);
+  const N = 20000, hits = new Array(names.length).fill(0), low = new Array(names.length).fill(0);
   const gi = games.map(([a,b]) => [idx[a], idx[b]]);
   for (let s = 0; s < N; s++) {
     const w = W0.slice(), pf = PF0.slice();
@@ -1759,8 +1847,10 @@ const SEASON_WEEKS = 14; // última semana de temporada regular (cuenta para la 
     });
     const order = names.map((_, i) => i).sort((x, y) => w[y] - w[x] || pf[y] - pf[x]);
     for (let k = 0; k < 8; k++) hits[order[k]]++;
+    for (let k = names.length - 8; k < names.length; k++) low[order[k]]++;
   }
   const prob = hits.map(h => h / N);
+  const probLow = low.map(h => h / N);
   const pctTxt = p => p < 0.005 ? '<1%' : Math.min(99, Math.round(p * 100)) + '%'; // sin decimales; 99% máx. mientras no esté matemáticamente asegurado
   const byName = n => rankedCombined.find(t => t.name === n);
   // columna Prob. de la Clasificación Combinada
@@ -1791,6 +1881,24 @@ const SEASON_WEEKS = 14; // última semana de temporada regular (cuenta para la 
     colHTML('sc-out', '🍠 Eliminated', 'Ya no alcanzan', outList, null, 'Nadie.');
   document.getElementById('status-note').textContent =
     `Quedan ${R} semana${R > 1 ? 's' : ''} de juegos cruzados (S${currentWeek + 1}–S${SEASON_WEEKS}) · playoffs desde la semana 15, top 8 de la tabla general`;
+
+  // ---- Camino al Camote Bowl: los últimos 8 de la tabla general ----
+  //  · Camote Bowl = aun ganando todo, 14 o más equipos ya tienen más victorias (queda entre los últimos 8 seguro).
+  //  · Salvados = aun perdiendo todo, no pueden quedar entre los últimos 8.
+  //  · En Riesgo = el resto, con probabilidad simulada de quedar entre los últimos 8.
+  const n = names.length;
+  const camoSure = names.map((_, i) => W0.filter((w, j) => j !== i && w > maxW[i]).length >= n - 8);
+  const camoSafe = names.map((_, i) => maxW.filter((m, j) => j !== i && m >= W0[i]).length <= n - 9);
+  const cSure = rankedCombined.filter(t => camoSure[idx[t.name]]);
+  const cSafe = rankedCombined.filter(t => camoSafe[idx[t.name]] && !camoSure[idx[t.name]]);
+  const cRisk = rankedCombined.filter(t => !camoSure[idx[t.name]] && !camoSafe[idx[t.name]])
+    .sort((x, y) => probLow[idx[y.name]] - probLow[idx[x.name]] || y.overallRank - x.overallRank);
+  document.getElementById('camote-status-cols').innerHTML =
+    colHTML('sc-in', '🍠 Camote Bowl', 'Ya no se salvan', cSure, null, 'Todavía nadie.') +
+    colHTML('sc-hunt', '⚠️ En Riesgo', 'Pueden quedar entre los últimos 8 · % simulado', cRisk, t => pctTxt(probLow[idx[t.name]]), 'Nadie.') +
+    colHTML('sc-safe', '✅ Salvados', 'Ya no pueden caer a los últimos 8', cSafe, null, 'Todavía nadie.');
+  document.getElementById('camote-status-note').textContent =
+    `Los últimos 8 de la tabla general se juegan el Camote Bowl desde la semana 15 · quedan ${R} semana${R > 1 ? 's' : ''} de juegos cruzados`;
 })();
 
 // ---- Tab switching ----
@@ -2079,7 +2187,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
         }
       }
       live.scores = scores; live.rosters = rosters; live.ok = true; live.at = new Date();
-      live.msg = live.nflWeek === 99 ? 'Temporada terminada' : (live.nflWeek < 12 ? `En vivo · conectado a Sleeper (semana ${live.nflWeek}; playoffs inician en la semana 15)` : `En vivo · semana ${live.nflWeek}`);
+      live.msg = live.nflWeek === 99 ? 'Temporada terminada' : (live.nflWeek <= currentWeek ? `En vivo · conectado a Sleeper (semana ${live.nflWeek}; playoffs inician en la semana 15)` : `En vivo · semana ${live.nflWeek}`);
     } catch (e) {
       live.msg = live.ok ? 'No se pudo actualizar; mostrando el último dato' : 'Los marcadores de Sleeper aparecerán aquí desde la semana 15';
       if (window.console) console.warn('[live]', e);
@@ -2197,7 +2305,8 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
    CLASIFICACIÓN EN VIVO — se recalcula con cada actualización de Sleeper
    ========================================================= */
 (function(){
-  const CW = [12, 13, 14];
+  const ALLW = [12, 13, 14];
+  const CW = ALLW.filter(w => w > currentWeek);
   const SEASON = 14;
   const base = rankedCombined.map(t => ({ name: t.name, tag: t.tag, league: t.league, w: t.wins, l: t.losses, pf: t.pointsFor, rank: t.overallRank }));
   const idx = Object.fromEntries(base.map((t, i) => [t.name, i]));
@@ -2212,7 +2321,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     const Wf = base.map(t => t.w), Pf = base.map(t => t.pf);
     const Wv = base.map(t => t.w), Lv = base.map(t => t.l), Pv = base.map(t => t.pf);
     const playing = new Set();
-    let lastDone = 11;
+    let lastDone = currentWeek;
     CW.forEach(w => (crossSchedule[w] || []).forEach(([a, b]) => {
       const ca = cell(a, w), cb = cell(b, w); if (!ca || !cb || ca.pts == null || cb.pts == null) return;
       const ia = idx[a], ib = idx[b], fin = done(w);
@@ -2236,7 +2345,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     let seed = 20261124;
     const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
     const gauss = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd());
-    const MU = Pf.map(v => v / (11 + (lastDone - 11))), SD = 22, N = 20000, hits = new Array(n).fill(0);
+    const MU = Pf.map(v => v / lastDone), SD = 22, N = 20000, hits = new Array(n).fill(0);
     for (let s = 0; s < N; s++) {
       const w = Wf.slice(), pf = Pf.slice();
       games.forEach(([a, b]) => { const sa = MU[a] + SD * gauss(), sb = MU[b] + SD * gauss(); pf[a] += sa; pf[b] += sb; if (sa > sb) w[a]++; else w[b]++; });
@@ -2297,7 +2406,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   function renderGames(r, L){
     const ok = !!(L && L.ok);
     const nfl = ok ? L.nflWeek : null;
-    const wk = nfl == null || nfl < 12 ? 12 : nfl > 14 ? 14 : nfl;
+    const wk = nfl == null || nfl <= currentWeek ? (CW[0] || 14) : nfl > 14 ? 14 : nfl;
     const fin = ok && nfl > wk;
     const started = ok && CW.includes(wk) && Object.values(L.scores).some(x => x[wk] && x[wk].pts > 0);
     document.getElementById('lv-games-title').textContent = `Semana ${wk}`;
@@ -2306,7 +2415,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
       const c = cell(name), pts = c && c.pts != null ? c.pts : null, pj = c && c.proj != null && !fin ? c.proj : null;
       return { name, pts, pj };
     };
-    const livePos = {}, cnt = {}; r.order.forEach(i => { const tg = base[i].tag; cnt[tg] = (cnt[tg] || 0) + 1; livePos[base[i].name] = cnt[tg]; }); // lugar actual dentro de su liga
+    const livePos = {}, cnt = {}; rankedCombined.slice().sort((a, b) => (b.lw/(b.lw+b.ll||1)) - (a.lw/(a.lw+a.ll||1)) || b.pointsFor - a.pointsFor).forEach(t => { cnt[t.tag] = (cnt[t.tag] || 0) + 1; livePos[t.name] = cnt[t.tag]; }); // lugar actual dentro de su liga
     const recOf = nm => { const t = base[idx[nm]]; return t ? t.w + '-' + t.l : ''; };
     const sideHTML = (x, lg, lead) => `<div class="lvside ${lg} ${lead ? 'lead' : ''}" data-team="${esc(x.name)}" title="Ver alineación"><div class="lvname"><span class="rk" title="Lugar actual dentro de su liga">${livePos[x.name] || ''}</span><span class="lg-dot ${lg === 'lgc-cardinal' ? 'lg-cardinal' : 'lg-slate'}"></span>${esc(x.name)}<small>${recOf(x.name)}${x.pj != null && x.pj > 0 ? ' · proy. ' + x.pj.toFixed(1) : ''}</small></div><div class="lvscore" data-nm="${esc(x.name)}">${x.pts == null ? '—' : x.pts.toFixed(2)}</div></div>`;
     const lines = (crossSchedule[wk] || []).map(([a, b]) => {
@@ -2318,12 +2427,13 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
       else if (A.pj > 0 && B.pj > 0) { pa = (A.pj / (A.pj + B.pj)) * 100; mode = 'proj'; diff = 'proyección'; }
       const key = a + '|' + b, swing = prevLead[key] && lead && prevLead[key] !== lead;
       prevLead[key] = lead || prevLead[key];
-      return `<div class="lvgame ${swing ? 'swing' : ''}">${sideHTML(A, 'lgc-cardinal', lead === 'a')}<div class="lvbar ${mode}"><span class="ba" style="width:${pa.toFixed(1)}%"></span><span class="bb" style="width:${(100 - pa).toFixed(1)}%"></span></div><div class="lvdiff">${diff}</div>${sideHTML(B, 'lgc-slate', lead === 'b')}</div>`;
-    }).join('');
+      return `<div class="lvgame ${swing ? 'swing' : ''}">${sideHTML(A, 'lgc-cardinal', lead === 'a')}<div class="lvbar ${mode || (has ? '' : 'idle')}"><span class="ba" style="width:${pa.toFixed(1)}%"></span><span class="bb" style="width:${(100 - pa).toFixed(1)}%"></span></div><div class="lvdiff">${diff}</div>${sideHTML(B, 'lgc-slate', lead === 'b')}</div>`;
+    });
     const tally = (w) => {
       const t = { c: 0, j: 0, pc: 0, pj: 0 };
       (crossSchedule[w] || []).forEach(([a, b]) => {
-        const ca = ok && L.scores[a] && L.scores[a][w], cb = ok && L.scores[b] && L.scores[b][w];
+        const stat = w === currentWeek ? (n => ({ pts: (teamByName[n] || {}).weekPoints })) : null;
+        const ca = stat ? stat(a) : ok && L.scores[a] && L.scores[a][w], cb = stat ? stat(b) : ok && L.scores[b] && L.scores[b][w];
         if (!ca || !cb || ca.pts == null || cb.pts == null || ca.pts + cb.pts <= 0) return;
         t.pc += ca.pts; t.pj += cb.pts;
         const caWins = ca.pts === cb.pts ? base[idx[a]].rank < base[idx[b]].rank : ca.pts > cb.pts;
@@ -2332,12 +2442,12 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
       return t;
     };
     const tw = tally(wk); let ac = 0, aj = 0;
-    CW.filter(w => w <= wk).forEach(w => { const x = tally(w); ac += x.c; aj += x.j; });
+    ALLW.filter(w => w <= wk).forEach(w => { const x = tally(w); ac += x.c; aj += x.j; });
     const lc = tw.c > tw.j ? 'lead' : '', lj = tw.j > tw.c ? 'lead' : '';
     const matchHTML = `<div class="lvmatch"><div class="ml ${lc}"><span class="lg-dot lg-cardinal"></span><span>Abuela Cuca<small>${tw.pc.toFixed(1)} pts</small></span><span class="mn">${tw.c}</span></div><span class="mm">–</span><div class="ml r ${lj}"><span class="lg-dot lg-slate"></span><span style="text-align:right">Abuelo Jesus<small>${tw.pj.toFixed(1)} pts</small></span><span class="mn">${tw.j}</span></div></div>` +
-      (wk > 12 ? `<div class="lvacc">Acumulado S12–S${wk}: Abuela Cuca ${ac} – ${aj} Abuelo Jesus</div>` : '');
+      (wk > ALLW[0] ? `<div class="lvacc">Acumulado S12–S${wk}: Abuela Cuca ${ac} – ${aj} Abuelo Jesus</div>` : '');
     const state = !ok ? 'Sin conexión con Sleeper todavía' : fin ? 'Semana terminada' : started ? 'En juego' : 'Por jugar';
-    document.getElementById('lv-games').innerHTML = `<div class="wk-state">${state}</div>${matchHTML}${lines || '<div class="games-pending">Sin juegos.</div>'}`;
+    document.getElementById('lv-games').innerHTML = lines.length ? `<div class="wk-state">${state}</div><div class="lvsplit"><div class="lvcol">${matchHTML}${lines.slice(0, 5).join('')}</div><div class="lvcol">${lines.slice(5).join('')}</div></div>` : `<div class="wk-state">${state}</div>${matchHTML}<div class="games-pending">Sin juegos.</div>`;
     document.querySelectorAll('#lv-games .lvscore').forEach(el => {
       const nm = el.dataset.nm, v = el.textContent;
       if (prevScore[nm] !== undefined && prevScore[nm] !== v) el.classList.add('tick');
@@ -2350,7 +2460,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     const ok = !!(L && L.ok);
     el.className = ok ? 'ok' : '';
     const t = ok && L.at ? ' · actualizado ' + L.at.toLocaleTimeString('es-MX', { hour:'2-digit', minute:'2-digit' }) : '';
-    el.innerHTML = `<span class="live-dot"></span>${esc(ok ? L.msg : 'Los marcadores de Sleeper aparecerán aquí desde la semana 12 · mientras tanto se muestra la tabla oficial')}${t}`;
+    el.innerHTML = `<span class="live-dot"></span>${esc(ok ? L.msg : 'Los marcadores de Sleeper aparecerán aquí desde la semana 13 · mientras tanto se muestra la tabla oficial')}${t}`;
   }
 
   function render(L){
@@ -2362,6 +2472,32 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   window.__render_vivo = render;
 })();
 
+</script>
+<script>
+// Recap: marcador Cuca vs Jesus (izquierda) + juegos ganados por Jesus; juegos ganados por Cuca (derecha)
+(function(){
+  const w = currentWeek, games = crossSchedule[w] || [];
+  if (!games.length) return;
+  document.getElementById('lv-prev-title').textContent = 'Semana ' + w + ' · Final';
+  const rc = document.querySelector('#recap-section .recap-cards');
+  if (rc && ![...rc.querySelectorAll('.recap-spotlight')].some(e => e.style.display !== 'none') && !document.getElementById('recap-applause').children.length) rc.style.display = 'none';
+  let c = 0, j = 0, pc = 0, pj = 0; const cw = [], jw = [];
+  games.forEach(([a, b]) => {
+    const A = teamByName[a], B = teamByName[b]; if (!A || !B) return;
+    pc += A.weekPoints; pj += B.weekPoints;
+    if (A.weekPoints >= B.weekPoints) { c++; cw.push([a, b]); } else { j++; jw.push([a, b]); }
+  });
+  const lc = c > j ? 'lead' : '', lj = j > c ? 'lead' : '';
+  const list = arr => arr.map(([a, b]) => {
+    const A = teamByName[a], B = teamByName[b], aw = A.weekPoints >= B.weekPoints;
+    return `<div class="vr"><span class="lg-dot lg-cardinal"></span><span class="t ${aw ? 'w' : ''}">${a}</span><span class="sc">${A.weekPoints.toFixed(1)} – ${B.weekPoints.toFixed(1)}</span><span class="t r ${aw ? '' : 'w'}">${b}</span><span class="lg-dot lg-slate"></span></div>`;
+  }).join('');
+  document.getElementById('recap-versus').innerHTML =
+    `<div class="vsplit"><div class="vcol">` +
+      `<div class="lvmatch" style="margin:0 0 6px"><div class="ml ${lc}"><span class="lg-dot lg-cardinal"></span><span>Abuela Cuca<small>${pc.toFixed(1)} pts</small></span><span class="mn">${c}</span></div><span class="mm">–</span><div class="ml r ${lj}"><span class="lg-dot lg-slate"></span><span style="text-align:right">Abuelo Jesus<small>${pj.toFixed(1)} pts</small></span><span class="mn">${j}</span></div></div>` +
+      `<div class="vh">Juegos ganados por Abuelo Jesus · ${j}</div><div class="vsg one">${list(jw)}</div></div>` +
+    `<div class="vcol"><div class="vh" style="margin-top:0">Juegos ganados por Abuela Cuca · ${c}</div><div class="vsg one">${list(cw)}</div></div></div>`;
+})();
 </script>
 </body>
 </html>
